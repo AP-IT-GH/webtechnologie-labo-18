@@ -7,7 +7,7 @@ webtechnologie/
 ├─ labo-01/
 │  ├─ oefening-01/
 │  │  ├─ index.html
-│  │  ├─ images/
+│  │  ├─ assets/
 │  │  │  ├─ image-1.jpg
 │  │  │  └─ image-n.jpg
 │  │  ├─ css/
@@ -70,34 +70,11 @@ Wanneer de knop wordt geklikt, toon dan "er werd op mij geklikt" in de p.
 
 ![voorbeeldinteractie](./voorbeeldinteractie-reageren-in-dom.gif)
 
-### oefening 3: reageren op form event
+### oefening 3: reageren op invoer van gebruiker
 
 #### leerdoelen
 
-* form event gebruiken
-* default voorkomen
-
-#### functionele analyse
-
-Wanneer een gebruiker het formulier verzendt, toon je de naam van de gebruiker op het scherm.
-
-#### technische analyse
-
-Op jouw pagina staat een formulier met daarin 1 veld, nl. "voornaam".
-
-Wanneer de gebruiker het veld heeft ingevuld (tip: required) en het formulier verzendt, zal jouw code voorkomen dat het formulier verzonden wordt.
-
-Je toont de ingevulde naam van de gebruiker op het scherm in een welkomstboodschap.
-
-#### voorbeeldinteractie
-
-![voorbeeldinteractie](./voorbeeldinteractie-reageren-form-event.gif)
-
-### oefening 4: reageren op invoer van gebruiker
-
-#### leerdoelen
-
-* keyboard event gebruiken
+* het `input`-event gebruiken
 
 #### functionele analyse
 
@@ -112,6 +89,33 @@ Wanneer de gebruiker iets invult, toon je de ingevulde tekst van de gebruiker op
 #### voorbeeldinteractie
 
 ![voorbeeldinteractie](./voorbeeldinteractie-reageren-invoer-gebruiker.gif)
+
+### oefening 4: live zoeken in een lijst
+
+#### leerdoelen
+
+* het `keyup`-event gebruiken
+* `event.key` uitlezen
+* elementen tonen en verbergen via een class
+
+#### functionele analyse
+
+Boven een lijst met steden staat een zoekveld. Terwijl de gebruiker typt, blijven enkel de steden staan die passen bij wat er getypt is, en een tellertje toont hoeveel er nog zichtbaar zijn. Druk je op Escape, dan wordt het zoekveld leeggemaakt en staat de volledige lijst er weer.
+
+#### technische analyse
+
+Maak in jouw HTML een invoerveld met een id, een leeg `p`-element voor de teller en een `ul` met een tiental `li`-elementen.
+
+Maak in jouw CSS een class `hidden` die het element verbergt met `display: none`.
+
+Voeg aan het invoerveld een listener toe voor het `keyup`-event:
+
+* Lees de waarde van het invoerveld uit en zet die in kleine letters, zodat je zoekt zonder rekening te houden met hoofdletters.
+* Loop met `forEach()` over alle `li`-elementen. Past de tekst van het item bij de zoekterm, haal dan de class `hidden` weg, anders voeg je die toe.
+* Toon in het `p`-element hoeveel items er nog zichtbaar zijn, bijvoorbeeld "3 van de 9 steden".
+* Was de ingedrukte toets Escape (`event.key === 'Escape'`), maak het zoekveld dan eerst leeg.
+
+> Tip: `keyup` vuurt na elke toetsaanslag en geeft je in `event.key` de toets zelf. Wil je enkel weten wat er in het veld staat, dan is het `input`-event uit de vorige oefening de betere keuze: dat vuurt ook bij plakken met de muis.
 
 ### oefening 5: reageren op muisbeweging
 
@@ -200,6 +204,7 @@ Je zal het formulier afhandelen in JavaScript.
 * Koppel het bestand form.js aan de index.html.
 * Geef het form-element een id en haal het op in je form.js met querySelector.
 * Voeg een submit-eventlistener toe aan form.
+* Voorkom met `preventDefault()` dat het formulier verzonden wordt en de pagina herlaadt.
 * Haal de 3 velden op en kijk na of ze zijn ingevuld.
 * niet ingevuld: geef een foutmelding
 * ingevuld: geef een succesmelding
@@ -226,8 +231,11 @@ Je zal het formulier afhandelen in JavaScript.
 * Haal in faq.js alle elementen op met de klasse 'collapsible' en gebruik hierbij querySelectorAll.
 * Loop over de array van elementen.
 * Voeg voor elk element een 'click' eventlistener toe.
+* Haal met `nextElementSibling` de paragraaf op die net onder de knop staat.
 * Als er op een ingeklapt element wordt geklikt, wordt de inhoud zichtbaar.
 * Als er op een opengeklapt element wordt geklikt, wordt de inhoud onzichtbaar.
+
+> Tip: zet het tonen en verbergen in jouw CSS, niet in jouw JavaScript. Geef de paragraaf standaard `display: none` en maak een class, bijvoorbeeld `open`, die er `display: block` van maakt. In JavaScript heb je dan enkel `classList.toggle()` nodig.
 
 #### voorbeeldinteractie
 
@@ -240,12 +248,15 @@ Je zal het formulier afhandelen in JavaScript.
 * het `dialog`-element gebruiken
 * een dialoog openen en sluiten met `showModal()` en `close()`
 * de inhoud van een dialoog vullen vanuit JavaScript
+* reageren op het `close`-event en `returnValue` uitlezen
 
 #### functionele analyse
 
-Op de pagina staat een knop **Bestelling bevestigen**. Een klik daarop opent een modale dialoog met een overzicht. De gebruiker kan de dialoog sluiten met een knop of met de Escape-toets.
+Op de pagina staat een knop **Bestelling bevestigen**. Een klik daarop opent een modale dialoog met een overzicht. De gebruiker bevestigt of annuleert, en de pagina toont daarna welke keuze gemaakt werd.
 
 #### technische analyse
+
+**deel a: de dialoog openen en sluiten**
 
 * In jouw HTML plaats je een button met een id, bijvoorbeeld "openDialog".
 * Daaronder plaats je een `dialog`-element met een id, bijvoorbeeld "orderDialog". In de dialoog staan een `h2` met de titel, een leeg `p`-element met een id (bijvoorbeeld "dialogTotal") en een knop om te sluiten.
@@ -253,6 +264,15 @@ Op de pagina staat een knop **Bestelling bevestigen**. Een klik daarop opent een
 * Voeg aan de openknop een click-event listener toe die `showModal()` oproept op de dialoog. Zet vóór het openen ook een tekst in het lege `p`-element, bijvoorbeeld "Totaal: € 24,50".
 * Voeg aan de sluitknop een click-event listener toe die `close()` oproept op de dialoog.
 * Style de achtergrond van de dialoog met de pseudo-selector `dialog::backdrop`.
+
+**deel b: weten hoe de dialoog gesloten werd**
+
+* Vervang de sluitknop door een `form` met `method="dialog"` en daarin twee knoppen: één met `value="cancel"` en één met `value="confirm"`. Zo'n formulier sluit de dialoog zelf, je hebt daar geen listener meer voor nodig.
+* Voeg onder de openknop een leeg `p`-element toe met een id, bijvoorbeeld "message".
+* Luister in jouw JavaScript naar het `close`-event van de dialoog. Lees daarin `returnValue` uit: dat bevat de `value` van de knop waarop geklikt werd.
+* Toon in het lege `p`-element een bevestiging bij "confirm" en een annulatie bij de rest.
+
+> Tip: sluit de gebruiker de dialoog met de Escape-toets, dan blijft `returnValue` een lege string. Dat is dus geen bevestiging.
 
 > Deze oefening bereidt je voor op de bevestigingsdialoog in deelopdracht 5 van de projectopdracht.
 
@@ -282,7 +302,7 @@ In de handler gebruik je:
 
 Log beide eens naar de console zodat je het verschil ziet.
 
-Is het target een `li`? Toggle dan een class, bijvoorbeeld `done`, die `text-decoration: line-through` zet. Tip: `event.target.tagName` geeft de naam van het element terug in hoofdletters.
+Is het target een `li`? Toggle dan een class, bijvoorbeeld `done`, die `text-decoration: line-through` zet. Tip: met `event.target.matches('li')` controleer je of het target zelf een `li` is.
 
 Het verwijderen regel je niet in die gedelegeerde listener, maar in een eigen click-listener op elke "x"-button. Die listener verwijdert de `li` waarin de button zit (gebruik `event.target.closest('li')`) en roept daarna `event.stopPropagation()` op, zodat de klik niet verder bubbelt naar de `ul`. Probeer eerst eens zonder `stopPropagation()`: dan loopt de handler op de `ul` ook nog en wordt de class nog toegevoegd aan een item dat al verwijderd is.
 
