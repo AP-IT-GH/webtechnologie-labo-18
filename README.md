@@ -23,9 +23,9 @@ webtechnologie/
 
 - Gebruik steeds JS modules om globale variabelen te vermijden (`<script type="module" src="./path/to/script.js"></script>`)
 - Volg de [Coding Guidelines](https://webtechnologie.programmeren-ap.be/coding-guidelines)
-- De opmaak kies je zelf. De voorbeeldinteracties tonen een eenvoudige kaart met wat CSS, maar in dit labo draait het om de events.
+- De basisopmaak krijg je mee in [basis-css](./basis-css/README.md): kopieer die `style.css` naar de map `css` van elke oefening en link ze in je `index.html`. Zo zien je oefeningen eruit zoals in de voorbeeldinteracties. Wil je het anders, ga gerust je gang: in dit labo draait het om de events, niet om de CSS.
 
-## Oefeningen events
+## Oefeningen event binding
 
 ### oefening 1: eerste event afhandelen
 
@@ -192,7 +192,7 @@ Wanneer alle 3 juiste knoppen gevonden zijn, toon je een felicitatiesbericht in 
 #### voorbeeldinteractie
 ![voorbeeldinteractie](./voorbeeldinteractie-buttons.gif)
 
-## Oefeningen events met startbestanden
+## Oefeningen event binding met startbestanden
 
 - De nodige bestanden staan reeds klaar in deze repository (startbestanden-8-9)
 - Kopieer deze voor elke oefening.
@@ -250,44 +250,9 @@ Je zal het formulier afhandelen in JavaScript.
 
 ![voorbeeldinteractie](./faq.gif)
 
-### oefening 10: modale dialoog
+## Oefening bubbling en delegation
 
-#### leerdoelen
-
-* het `dialog`-element gebruiken
-* een dialoog openen en sluiten met `showModal()` en `close()`
-* de inhoud van een dialoog vullen vanuit JavaScript
-* reageren op het `close`-event en `returnValue` uitlezen
-
-#### functionele analyse
-
-Op de pagina staat een knop **Bestelling bevestigen**. Een klik daarop opent een modale dialoog met een overzicht. De gebruiker bevestigt of annuleert, en de pagina toont daarna welke keuze gemaakt werd.
-
-#### technische analyse
-
-**deel a: de dialoog openen en sluiten**
-
-* In jouw HTML plaats je een button met een id, bijvoorbeeld "openDialog".
-* Daaronder plaats je een `dialog`-element met een id, bijvoorbeeld "orderDialog". In de dialoog staan een `h2` met de titel, een leeg `p`-element met een id (bijvoorbeeld "dialogTotal") en een knop om te sluiten.
-* In jouw JavaScript selecteer je de knop en de dialoog met `querySelector`.
-* Voeg aan de openknop een click-event listener toe die `showModal()` oproept op de dialoog. Zet vóór het openen ook een tekst in het lege `p`-element, bijvoorbeeld "Totaal: € 24,50".
-* Voeg aan de sluitknop een click-event listener toe die `close()` oproept op de dialoog.
-* Style de achtergrond van de dialoog met de pseudo-selector `dialog::backdrop`.
-
-**deel b: weten hoe de dialoog gesloten werd**
-
-* Vervang de sluitknop door een `form` met `method="dialog"` en daarin twee knoppen: één met `value="cancel"` en één met `value="confirm"`. Zo'n formulier sluit de dialoog zelf, je hebt daar geen listener meer voor nodig.
-* Voeg onder de openknop een leeg `p`-element toe met een id, bijvoorbeeld "message".
-* Luister in jouw JavaScript naar het `close`-event van de dialoog. Lees daarin `returnValue` uit: dat bevat de `value` van de knop waarop geklikt werd.
-* Toon in het lege `p`-element een bevestiging bij "confirm" en een annulatie bij de rest.
-
-> Tip: sluit de gebruiker de dialoog met de Escape-toets, dan blijft `returnValue` een lege string. Dat is dus geen bevestiging.
-
-> Deze oefening bereidt je voor op de bevestigingsdialoog in deelopdracht 5 van de projectopdracht.
-
-## Oefeningen event delegation
-
-### oefening 11: boodschappenlijst met één listener
+### oefening 10: boodschappenlijst met één listener
 
 #### leerdoelen
 
@@ -321,12 +286,15 @@ De knop "nieuw item" voegt een `li` toe aan de lijst. Merk op dat je daar geen e
 
 ![voorbeeldinteractie](./voorbeeldinteractie-event-delegation.gif)
 
-### oefening 12: pizza samenstellen
+## Oefening data-attributen
+
+### oefening 11: pizza samenstellen
 
 #### leerdoelen
 
 * het `change`-event gebruiken
 * `event.target.checked` uitlezen
+* data-attributen uitlezen met `dataset`
 * event delegation op een formulier
 
 #### functionele analyse
@@ -359,3 +327,40 @@ Is er niets aangevinkt? Toon dan "nog geen toppings gekozen" en een totaal van �
 #### voorbeeldinteractie
 
 ![voorbeeldinteractie](./voorbeeldinteractie-change-event.gif)
+
+## Oefening dialog
+
+### oefening 12: modale dialoog
+
+#### leerdoelen
+
+* het `dialog`-element gebruiken
+* een dialoog openen en sluiten met `showModal()` en `close()`
+* de inhoud van een dialoog vullen vanuit JavaScript
+* reageren op het `close`-event en `returnValue` uitlezen
+
+#### functionele analyse
+
+Op de pagina staat een knop **Bestelling bevestigen**. Een klik daarop opent een modale dialoog met een overzicht. De gebruiker bevestigt of annuleert, en de pagina toont daarna welke keuze gemaakt werd.
+
+#### technische analyse
+
+**deel a: de dialoog openen en sluiten**
+
+* In jouw HTML plaats je een button met een id, bijvoorbeeld "openDialog".
+* Daaronder plaats je een `dialog`-element met een id, bijvoorbeeld "orderDialog". In de dialoog staan een `h2` met de titel, een leeg `p`-element met een id (bijvoorbeeld "dialogTotal") en een knop om te sluiten.
+* In jouw JavaScript selecteer je de knop en de dialoog met `querySelector`.
+* Voeg aan de openknop een click-event listener toe die `showModal()` oproept op de dialoog. Zet vóór het openen ook een tekst in het lege `p`-element, bijvoorbeeld "Totaal: € 24,50".
+* Voeg aan de sluitknop een click-event listener toe die `close()` oproept op de dialoog.
+* Style de achtergrond van de dialoog met de pseudo-selector `dialog::backdrop`.
+
+**deel b: weten hoe de dialoog gesloten werd**
+
+* Vervang de sluitknop door een `form` met `method="dialog"` en daarin twee knoppen: één met `value="cancel"` en één met `value="confirm"`. Zo'n formulier sluit de dialoog zelf, je hebt daar geen listener meer voor nodig.
+* Voeg onder de openknop een leeg `p`-element toe met een id, bijvoorbeeld "message".
+* Luister in jouw JavaScript naar het `close`-event van de dialoog. Lees daarin `returnValue` uit: dat bevat de `value` van de knop waarop geklikt werd.
+* Toon in het lege `p`-element een bevestiging bij "confirm" en een annulatie bij de rest.
+
+> Tip: sluit de gebruiker de dialoog met de Escape-toets, dan blijft `returnValue` een lege string. Dat is dus geen bevestiging.
+
+> Deze oefening bereidt je voor op de bevestigingsdialoog in deelopdracht 5 van de projectopdracht.
