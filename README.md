@@ -23,6 +23,7 @@ webtechnologie/
 
 - Gebruik steeds JS modules om globale variabelen te vermijden (`<script type="module" src="./path/to/script.js"></script>`)
 - Volg de [Coding Guidelines](https://webtechnologie.programmeren-ap.be/coding-guidelines)
+- De opmaak kies je zelf. De voorbeeldinteracties tonen een eenvoudige kaart met wat CSS, maar in dit labo draait het om de events.
 
 ## Oefeningen events
 
@@ -74,7 +75,9 @@ Wanneer de knop wordt geklikt, toon dan "er werd op mij geklikt" in de p.
 
 #### leerdoelen
 
+* kennismaken met een event listener in JavaScript
 * het `input`-event gebruiken
+* de waarde van een invoerveld uitlezen
 
 #### functionele analyse
 
@@ -82,9 +85,11 @@ Wanneer een gebruiker in een invoerveld typt, toon je de toetsaanslagen van de g
 
 #### technische analyse
 
-Op jouw pagina staat een invoerveld, nl. "input".
+In jouw HTML plaats je een label en een input-element met een id, bijvoorbeeld "input". Daarboven plaats je een leeg element om de tekst in te tonen, bijvoorbeeld een h2 met een id zoals "message".
 
-Wanneer de gebruiker iets invult, toon je de ingevulde tekst van de gebruiker op het scherm.
+In jouw JavaScript-code selecteer je het invoerveld en dat lege element op basis van hun id en voeg je aan het invoerveld een event listener toe om te reageren op het "input"-event. Dat event vuurt bij elke wijziging van de waarde, dus niet enkel bij een toetsaanslag maar ook wanneer de gebruiker tekst plakt met de muis.
+
+Wanneer de gebruiker iets invult, lees je de waarde van het invoerveld uit met `value` en toon je die in het lege element.
 
 #### voorbeeldinteractie
 
@@ -116,6 +121,10 @@ Voeg aan het invoerveld een listener toe voor het `keyup`-event:
 * Was de ingedrukte toets Escape (`event.key === 'Escape'`), maak het zoekveld dan eerst leeg.
 
 > Tip: `keyup` vuurt na elke toetsaanslag en geeft je in `event.key` de toets zelf. Wil je enkel weten wat er in het veld staat, dan is het `input`-event uit de vorige oefening de betere keuze: dat vuurt ook bij plakken met de muis.
+
+#### voorbeeldinteractie
+
+![voorbeeldinteractie](./voorbeeldinteractie-live-zoeken.gif)
 
 ### oefening 5: reageren op muisbeweging
 
